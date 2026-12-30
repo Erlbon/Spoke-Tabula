@@ -42,8 +42,9 @@ namespace Tabula.Look
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { return null; }
         }
 
+        /// <summary>Roda's theme; without Roda, what Windows uses for programs.</summary>
         public static bool IsDark(string? settings) =>
-            settings == null || !new[] { "Light", "Ianitor Light", "Metal Light", "Wood Light" }.Contains(ValueOf(settings, "Theme"), StringComparer.OrdinalIgnoreCase);
+            settings == null ? !WindowIcon.ProgramsLight : !new[] { "Light", "Ianitor Light", "Metal Light", "Wood Light" }.Contains(ValueOf(settings, "Theme"), StringComparer.OrdinalIgnoreCase);
 
         public static bool IsNorwegian(string? settings) =>
             settings != null ? ValueOf(settings, "Language") == "nb_NO" : CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "nb" or "nn" or "no";

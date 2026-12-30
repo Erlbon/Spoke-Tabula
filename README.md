@@ -28,6 +28,7 @@ It moves a card under the same rule, so nobody has to edit `board.json` by hand.
 ## Build
 
 ```
+git submodule update --init   # Roda-Look, the box Roda and its Spokes share
 dotnet test tests/Tabula.Tests
 dotnet publish src/Tabula/Tabula.csproj -c Release -r win-x64 --self-contained false -o publish
 ```
