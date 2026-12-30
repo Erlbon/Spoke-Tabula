@@ -14,8 +14,6 @@ namespace Tabula.Look
 {
     public static class Palette
     {
-        public static readonly FontFamily TextFont = new(new Uri(Path.Combine(AppContext.BaseDirectory, "Fonts") + Path.DirectorySeparatorChar), "./#Jost, Segoe UI");
-
         public static void Apply(ResourceDictionary into, bool dark)
         {
             foreach (var file in new[] { dark ? "Dark" : "MetalLight", "Page" })

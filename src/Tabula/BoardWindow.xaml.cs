@@ -62,7 +62,7 @@ namespace Tabula
             InitializeComponent();
             Title = Text("Change board");
             WindowIcon.Follow(this);
-            FontFamily = Palette.TextFont;
+            FontFamily = RodaFonts.Text;
             var work = SystemParameters.WorkArea;
             Width = Math.Min(_settings.Width > 0 ? _settings.Width : Width, work.Width);
             Height = Math.Min(_settings.Height > 0 ? _settings.Height : Height, work.Height);
