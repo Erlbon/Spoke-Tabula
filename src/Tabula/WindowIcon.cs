@@ -51,7 +51,7 @@ internal static class WindowIcon
 
     private static void Show(Window window)
     {
-        var now = (Programs: IsLight("AppsUseLightTheme", true), Taskbar: IsLight("SystemUsesLightTheme", false));
+        var now = (Programs: ProgramsLight, Taskbar: IsLight("SystemUsesLightTheme", false));
         if (now == _shown) return;
         _shown = now;
         window.Icon = BitmapFrame.Create(new MemoryStream(now.Programs ? Light : Dark));
@@ -69,6 +69,8 @@ internal static class WindowIcon
         if (best.Length == 0) best = sizes[^1];
         return CreateIconFromResourceEx(ico.AsSpan(best.At, best.Length).ToArray(), best.Length, true, 0x00030000, want, want, 0);
     }
+
+    public static bool ProgramsLight => IsLight("AppsUseLightTheme", true);
 
     private static bool IsLight(string name, bool otherwise)
     {

@@ -3,7 +3,7 @@
      define them with Roda's values) and Roda's DecoBorder. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:deco="clr-namespace:Tabula.Look">
+                    xmlns:deco="clr-namespace:Roda.Common">
     <Style x:Key="RodaButton" TargetType="Button">
         <Setter Property="Foreground" Value="{DynamicResource RodaBarText}" />
         <Setter Property="Background" Value="{DynamicResource RodaBarRise}" />

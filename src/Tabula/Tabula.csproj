@@ -17,4 +17,6 @@
     <EmbeddedResource Include="Tabula.ico;Tabula-light.ico" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 
+  <Import Project="..\..\Roda-Look\Roda-Look.props" />
+
 </Project>
