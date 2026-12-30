@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Tabula/Tabula.csproj" />
+  <Project Path="tests/Tabula.Tests/Tabula.Tests.csproj" />
+</Solution>

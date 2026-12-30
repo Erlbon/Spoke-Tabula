@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Version>0.1.0</Version>
+    <Product>Spoke-Tabula</Product>
+    <Copyright>Copyright 2026 the Spoke-Tabula contributors</Copyright>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Shown in About. In universal time, so that it does not depend on where it is built. -->
+    <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::UtcNow.ToString('yyyy-MM-dd'))" />
+  </ItemGroup>
+</Project>
