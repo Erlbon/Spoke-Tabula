@@ -1,15 +1,21 @@
 // Licensed under the Apache License 2.0.
-// What Tabula remembers: the board files added. In %APPDATA%\Spoke-Tabula\settings.json.
+// What Tabula remembers: the board files added. In settings.json in Tabula's own folder.
 using System;
 using System.IO;
 using System.Text.Json;
+using Roda.Common;
 
 namespace Tabula
 {
     public sealed class Store
     {
         /// <summary>A check gives a file of its own, so that it never writes the real one.</summary>
-        public static string FilePath { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Spoke-Tabula", "settings.json");
+        public static string FilePath
+        {
+            get => field ??= Path.Combine(
+                RodaSettings.ProgramFolder("Tabula", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Spoke-Tabula")), "settings.json");
+            set;
+        }
 
         public string[] BoardFiles { get; set; } = { };
 
