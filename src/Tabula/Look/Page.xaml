@@ -3,7 +3,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:deco="clr-namespace:Roda.Common">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="/Tabula;component/Roda-Look/Buttons.xaml" />
+        <ResourceDictionary Source="/Tabula;component/Roda-Look/Window.xaml" />
         <ResourceDictionary Source="/Tabula;component/Roda-Look/Inputs.xaml" />
         <ResourceDictionary Source="/Tabula;component/Roda-Look/ScrollBar.xaml" />
         <ResourceDictionary Source="/Tabula;component/Roda-Look/Popups.xaml" />

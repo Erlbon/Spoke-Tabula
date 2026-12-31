@@ -34,6 +34,7 @@ namespace Tabula
             ResizeMode = ResizeMode.NoResize;
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
             ShowInTaskbar = false;
+            SetResourceReference(StyleProperty, "RodaWindow");
             SetResourceReference(BackgroundProperty, "SettingsContentBackground");
             SetResourceReference(ForegroundProperty, "RodaBarText");
             WindowIcon.Follow(this);
