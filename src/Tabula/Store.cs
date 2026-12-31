@@ -1,5 +1,5 @@
 // Licensed under the Apache License 2.0.
-// What Tabula remembers: the board files added, and the window's size. In %APPDATA%\Spoke-Tabula\settings.json.
+// What Tabula remembers: the board files added. In %APPDATA%\Spoke-Tabula\settings.json.
 using System;
 using System.IO;
 using System.Text.Json;
@@ -12,9 +12,6 @@ namespace Tabula
         public static string FilePath { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Spoke-Tabula", "settings.json");
 
         public string[] BoardFiles { get; set; } = { };
-        public double Width { get; set; }
-        public double Height { get; set; }
-        public bool Maximised { get; set; }
 
         public static Store Load()
         {

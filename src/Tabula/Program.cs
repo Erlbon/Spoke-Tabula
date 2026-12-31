@@ -28,7 +28,10 @@ namespace Tabula
             app.Resources.MergedDictionaries.Add(RodaSettings.Colours(RodaSettings.IsDark));
             app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Tabula;component/Look/Page.xaml", UriKind.Relative) });
             if (Words.Norwegian) WindowFrame.InNorwegian(app.Resources);
-            app.Run(new BoardWindow(Store.Load(), args.FirstOrDefault()));
+            RodaErrors.Catch(app, "Tabula", Words.Norwegian);
+            var window = new BoardWindow(Store.Load(), args.FirstOrDefault());
+            WindowPlace.Remember(window, "Tabula");
+            app.Run(window);
             return 0;
         }
 
