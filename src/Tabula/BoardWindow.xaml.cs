@@ -63,23 +63,14 @@ namespace Tabula
             WindowIcon.Follow(this);
             FontFamily = RodaFonts.Text;
             var work = SystemParameters.WorkArea;
-            Width = Math.Min(_settings.Width > 0 ? _settings.Width : Width, work.Width);
-            Height = Math.Min(_settings.Height > 0 ? _settings.Height : Height, work.Height);
+            Width = Math.Min(Width, work.Width);
+            Height = Math.Min(Height, work.Height);
             MinWidth = Math.Min(MinWidth, work.Width);
             MinHeight = Math.Min(MinHeight, work.Height);
-            if (_settings.Maximised) WindowState = WindowState.Maximized;
             Build();
             if (board != null) Remember(Path.GetFullPath(board));
             FillPicker(board != null ? Path.GetFullPath(board) : _settings.BoardFiles.FirstOrDefault());
-            Closing += (s, e) =>
-            {
-                WriteFields();   // closing with the cursor still in a box
-                Rect normal = RestoreBounds;
-                _settings.Width = normal.Width;
-                _settings.Height = normal.Height;
-                _settings.Maximised = WindowState == WindowState.Maximized;
-                _settings.Save();
-            };
+            Closing += (s, e) => WriteFields();   // closing with the cursor still in a box
             Deactivated += (s, e) => WriteFields();   // and leaving it, so that reading the file again loses no typing
             Activated += (s, e) => { if (ChangedOnDisk()) Reload(); };
         }
