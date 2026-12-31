@@ -21,9 +21,13 @@ Tabula move <number> <column> <board.json> [--link <PR or commit>]
 It moves a card under the same rule, so nobody has to edit `board.json` by hand. It exits with 0 when the card moved,
 1 when the rule refused it and 2 when nothing could be done.
 
+## Install
+
+Download the zip from [Releases](https://github.com/Erlbon/Spoke-Tabula/releases), unpack it and start `Tabula.exe`.
+
 ## What you need
 
-64-bit Windows and the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64).
+64-bit Windows. The small `-net10` zip also needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64).
 
 ## Build
 
