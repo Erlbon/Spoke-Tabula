@@ -11,6 +11,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using Roda.Common;
 using Tabula.Look;
 
 namespace Tabula
@@ -37,7 +38,7 @@ namespace Tabula
             SetResourceReference(BackgroundProperty, "SettingsContentBackground");
             SetResourceReference(ForegroundProperty, "RodaBarText");
             WindowIcon.Follow(this);
-            FontFamily = Palette.TextFont;
+            FontFamily = RodaFonts.Text;
             KeyDown += (s, e) => { if (e.Key == Key.Escape) Close(); };
             Content = Page(Palette.IsDark(Palette.RodaSettings()));
         }
