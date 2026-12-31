@@ -1,7 +1,8 @@
-The first release of Tabula 0.1.0: the change board from Roda, as a program of its own.
+﻿The first release of Tabula 0.1.0: the change board from Roda, as a program of its own.
 
 A project's changes are cards in five columns, from Idea to Released, kept in a `board.json` in the project's folder.
 A card needs an approver and a linked PR or commit before it can be Released.
+It takes its theme and language from Roda; without Roda it follows Windows' light or dark.
 
 ## Install
 
