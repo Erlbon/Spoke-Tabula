@@ -2,12 +2,13 @@
 // "Tabula [board.json]" opens the window. "Tabula move <number> <column> <board.json> [--link <PR or commit>]" moves a card
 // under the board's rule, for agents and scripts, so that nobody has to edit board.json by hand.
 using System;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Windows;
+using Roda.Common;
 using Tabula.Board;
-using Tabula.Look;
 
 namespace Tabula
 {
@@ -22,10 +23,10 @@ namespace Tabula
                 Console.WriteLine(answer);
                 return code;
             }
-            string? theme = Palette.RodaSettings();
-            Words.Norwegian = Palette.IsNorwegian(theme);
+            Words.Norwegian = RodaSettings.Saved("Language") is { } language ? language == "nb_NO" : CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "nb" or "nn" or "no";
             var app = new Application();
-            Palette.Apply(app.Resources, Palette.IsDark(theme));
+            app.Resources.MergedDictionaries.Add(RodaSettings.Colours(RodaSettings.IsDark));
+            app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Tabula;component/Look/Page.xaml", UriKind.Relative) });
             app.Run(new BoardWindow(Store.Load(), args.FirstOrDefault()));
             return 0;
         }

@@ -12,7 +12,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using Roda.Common;
-using Tabula.Look;
 
 namespace Tabula
 {
@@ -40,7 +39,7 @@ namespace Tabula
             WindowIcon.Follow(this);
             FontFamily = RodaFonts.Text;
             KeyDown += (s, e) => { if (e.Key == Key.Escape) Close(); };
-            Content = Page(Palette.IsDark(Palette.RodaSettings()));
+            Content = Page(RodaSettings.IsDark);
         }
 
         private static string Version => typeof(AboutWindow).Assembly.GetName().Version!.ToString(3);

@@ -17,7 +17,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using Roda.Common;
 using Tabula.Board;
-using Tabula.Look;
 
 namespace Tabula
 {

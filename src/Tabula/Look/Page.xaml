@@ -1,115 +1,17 @@
-<!-- What the window needs besides Roda-Look's buttons and fields: Roda's classes as the defaults, a slim scroll bar (Spoke-Aedilis's), the
-     Board menu and the cards. -->
+<!-- What the window needs besides Roda-Look: Roda's classes as the defaults, and the cards. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:deco="clr-namespace:Roda.Common">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/Tabula;component/Roda-Look/Buttons.xaml" />
         <ResourceDictionary Source="/Tabula;component/Roda-Look/Inputs.xaml" />
+        <ResourceDictionary Source="/Tabula;component/Roda-Look/ScrollBar.xaml" />
+        <ResourceDictionary Source="/Tabula;component/Roda-Look/Popups.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
     <Style TargetType="Button" BasedOn="{StaticResource RodaButton}" />
     <Style TargetType="TextBox" BasedOn="{StaticResource RodaTextBox}" />
     <Style TargetType="ComboBox" BasedOn="{StaticResource RodaComboBox}" />
-
-    <Style TargetType="ScrollBar">
-        <Setter Property="Width" Value="12" />
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ScrollBar">
-                    <Grid Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
-                        <Track x:Name="PART_Track" IsDirectionReversed="True">
-                            <Track.DecreaseRepeatButton>
-                                <RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False" IsTabStop="False">
-                                    <RepeatButton.Template>
-                                        <ControlTemplate TargetType="RepeatButton"><Border Background="Transparent" /></ControlTemplate>
-                                    </RepeatButton.Template>
-                                </RepeatButton>
-                            </Track.DecreaseRepeatButton>
-                            <Track.Thumb>
-                                <Thumb>
-                                    <Thumb.Template>
-                                        <ControlTemplate TargetType="Thumb">
-                                            <Border x:Name="Bar" Margin="2" CornerRadius="3" Background="{DynamicResource RodaBarHoverLine}" />
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="Bar" Property="Background" Value="{DynamicResource RodaBarMuted}" />
-                                                </Trigger>
-                                                <Trigger Property="IsDragging" Value="True">
-                                                    <Setter TargetName="Bar" Property="Background" Value="{DynamicResource RodaAccent}" />
-                                                </Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Thumb.Template>
-                                </Thumb>
-                            </Track.Thumb>
-                            <Track.IncreaseRepeatButton>
-                                <RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False" IsTabStop="False">
-                                    <RepeatButton.Template>
-                                        <ControlTemplate TargetType="RepeatButton"><Border Background="Transparent" /></ControlTemplate>
-                                    </RepeatButton.Template>
-                                </RepeatButton>
-                            </Track.IncreaseRepeatButton>
-                        </Track>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="Orientation" Value="Horizontal">
-                            <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        <Style.Triggers>
-            <Trigger Property="Orientation" Value="Horizontal">
-                <Setter Property="Width" Value="Auto" />
-                <Setter Property="Height" Value="12" />
-            </Trigger>
-        </Style.Triggers>
-    </Style>
-
-    <Style TargetType="ContextMenu">
-        <Setter Property="Foreground" Value="{DynamicResource RodaBarText}" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ContextMenu">
-                    <deco:DecoBorder Background="{DynamicResource SettingsContentBackground}" BorderBrush="{DynamicResource RodaBarLine}"
-                                     BorderThickness="1" CornerRadius="4" Padding="2">
-                        <ItemsPresenter />
-                    </deco:DecoBorder>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style TargetType="MenuItem">
-        <Setter Property="Foreground" Value="{DynamicResource RodaBarText}" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="MenuItem">
-                    <Border x:Name="bd" Background="Transparent" Padding="14,5,20,5">
-                        <ContentPresenter ContentSource="Header" />
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource RodaBarHover}" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Separator">
-                    <Border Height="1" Margin="8,3" Background="{DynamicResource RodaBarLine}" />
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
 
     <!-- 4430A: a card is raised, so it looks like something to pick up -->
     <Style x:Key="BoardCard" TargetType="ListBoxItem">
